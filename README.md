@@ -33,6 +33,39 @@ Designed to replace traditional workout logging, the system automatically evalua
 
 ---
 
+## 🎬 Demo & Presentation
+
+Options for showing the project:
+
+- **Live demo:** run the tracker locally with `python main.py` (see Run Locally). Use `demo_record.ps1` or `demo_record.sh` to record a short video with `ffmpeg`.
+- **Recorded video or GIF:** record the OpenCV window while performing squats and include the MP4/GIF in your demo slides or GitHub release.
+- **Screenshots:** we added two sample placeholder images in `assets/` to include in README or slides: `assets/sample_hud.svg` and `assets/session_radial_sample.svg`.
+- **Visuals from data:** run `visualize_session.py` and `visualize_radial.py` to generate `session_graph.png` and `session_radial.png` from `session_data.csv`.
+
+We also included a small sample CSV `sample_session_data.csv` you can copy to `session_data.csv` for quick visual tests.
+
+---
+
+## 🐳 Docker (Optional)
+
+Build and run a containerized environment (note: camera access from Docker is platform-dependent):
+
+```bash
+docker build -t formfit .
+docker run --rm -it formfit
+```
+
+If you need to access a webcam from Docker you will need to forward the device (Linux) or use host devices; consult Docker docs for your OS.
+
+---
+
+## ✅ Continuous Integration
+
+A GitHub Actions workflow is included at `.github/workflows/ci.yml`. It performs a basic syntax check and generates sample visualizations from a test CSV so that visuals appear as CI artifacts on push/PR.
+
+
+---
+
 ## 📂 Project Structure
 
 ```text
@@ -45,3 +78,25 @@ Form Fit-main/
 ├── requirements.txt        # Library dependencies list
 └── models/
     └── pose_landmarker_full.task   # Local 15MB Pose Landmarker model file
+
+  ---
+
+  ## 🏁 Run Locally
+
+  **Windows (PowerShell)**: open a PowerShell in the project folder and run:
+
+  ```powershell
+  .\run_windows.ps1
+  ```
+
+  **Unix / macOS**: make the shell script executable and run it:
+
+  ```bash
+  chmod +x run.sh
+  ./run.sh
+  ```
+
+  Notes:
+  - The first run will download the MediaPipe pose landmarker model (~15MB).
+  - To stop the live camera feed, focus the OpenCV window and press `q`.
+  - If you prefer manual setup, create and activate a virtual environment and run `pip install -r requirements.txt`.
